@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  @apply m-0 p-0 box-border;
+}
+
+html, body {
+  @apply h-full bg-bg text-text;
+}
+
+#root {
+  @apply flex h-full;
+}
+
+button {
+  @apply transition-colors duration-200;
+}
+
+input, textarea, select {
+  @apply bg-bg2 text-text border border-border rounded px-3 py-2;
+}
+
+input:focus, textarea:focus, select:focus {
+  @apply outline-none border-accent;
+}
