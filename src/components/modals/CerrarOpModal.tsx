@@ -32,7 +32,7 @@ export function CerrarOpModal({ isOpen, onClose, operacionId }: CerrarOpModalPro
   const operaciones = useAppStore((state) => state.operaciones);
   const alertas = useAppStore((state) => state.alertas);
   const { createOperacion, updateOperacionData } = useOperaciones();
-  const { updateAlertas } = useAlertas();
+  useAlertas();
 
   const compra = operacionId
     ? operaciones.find((op) => op.id === operacionId)

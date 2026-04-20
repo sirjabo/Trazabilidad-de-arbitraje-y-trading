@@ -3,7 +3,6 @@ import { Modal } from '../ui/Modal';
 import { Button } from '../ui/Button';
 import { useAppStore } from '../../store/useAppStore';
 import { useOperaciones } from '../../hooks/useOperaciones';
-import { fmtARS } from '../../lib/utils';
 
 interface ImportarCSVModalProps {
   isOpen: boolean;
@@ -29,7 +28,6 @@ type ParseResponse = {
 export function ImportarCSVModal({ isOpen, onClose }: ImportarCSVModalProps) {
   const user = useAppStore((state) => state.user);
   const { createOperacion } = useOperaciones();
-  const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [parsed, setParsed] = useState<ParseResponse | null>(null);
   const [editingPreview, setEditingPreview] = useState<ParseResponse | null>(null);
@@ -93,7 +91,6 @@ export function ImportarCSVModal({ isOpen, onClose }: ImportarCSVModalProps) {
         });
       }
 
-      setFile(null);
       setParsed(null);
       setEditingPreview(null);
       onClose();
@@ -270,7 +267,6 @@ export function ImportarCSVModal({ isOpen, onClose }: ImportarCSVModalProps) {
 
             <button
               onClick={() => {
-                setFile(null);
                 setParsed(null);
                 setEditingPreview(null);
               }}

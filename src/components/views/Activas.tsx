@@ -1,10 +1,9 @@
 import { Panel } from '../ui/Panel';
 import { DataTable } from '../ui/DataTable';
-import { Badge } from '../ui/Badge';
 import { Topbar } from '../layout/Topbar';
 import { useComputedData } from '../../hooks/useComputedData';
 import { useAppStore } from '../../store/useAppStore';
-import { fmtARS, fmtCrypto, fmtFecha, diasAbierta } from '../../lib/utils';
+import { fmtARS, fmtFecha, diasAbierta } from '../../lib/utils';
 
 interface ActivasProps {
   onImportCSV: () => void;

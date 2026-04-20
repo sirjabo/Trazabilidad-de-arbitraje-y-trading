@@ -4,7 +4,6 @@ import { DataTable } from '../ui/DataTable';
 import { Badge } from '../ui/Badge';
 import { Topbar } from '../layout/Topbar';
 import { useAppStore } from '../../store/useAppStore';
-import { useComputedData } from '../../hooks/useComputedData';
 import { fmtARS, fmtFecha } from '../../lib/utils';
 
 interface HistorialProps {
@@ -16,7 +15,6 @@ interface HistorialProps {
 export function Historial({ onImportCSV, onImportText, onAlertas }: HistorialProps) {
   const operaciones = useAppStore((state) => state.operaciones);
   const wallets = useAppStore((state) => state.wallets);
-  const { paresOperaciones } = useComputedData();
 
   const [filters, setFilters] = useState({
     tipo: 'all',
@@ -53,10 +51,6 @@ export function Historial({ onImportCSV, onImportText, onAlertas }: HistorialPro
 
   const data = filtered.map((op) => {
     const wallet = wallets.find((w) => w.id === op.wallet_id);
-    const pair = paresOperaciones.find(
-      (p) => p.compra.id === op.id || p.venta.id === op.id
-    );
-    const isPaired = !!pair;
 
     let estado = 'ABIERTA';
     let ganancia = 0;

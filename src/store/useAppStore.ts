@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { Operacion, Wallet, BlockchainMov, Alertas } from '../lib/types';
+import type { Operacion, Wallet, BlockchainMov, Alertas } from '../lib/types';
 
 type AppState = {
   user: { id: string; email: string } | null;

@@ -20,10 +20,10 @@ import { usePrices } from './hooks/usePrices';
 
 function App() {
   const { user, isLoading, logout } = useAuth();
-  const { operaciones } = useOperaciones();
-  const { wallets } = useWallets();
-  const { blockchain_movs } = useBlockchainMovs();
-  const { alertas } = useAlertas();
+  useOperaciones();
+  useWallets();
+  useBlockchainMovs();
+  useAlertas();
   usePrices();
 
   const [currentView, setCurrentView] = useState('resumen');

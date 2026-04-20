@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 import { useAppStore } from '../store/useAppStore';
-import { Operacion } from '../lib/types';
+import type { Operacion } from '../lib/types';
 
 export function useOperaciones() {
   const operaciones = useAppStore((state) => state.operaciones);

@@ -3,7 +3,7 @@ import { useAuth } from '../hooks/useAuth';
 import { Button } from './ui/Button';
 
 export function LoginPage() {
-  const { login, isLoading, error } = useAuth();
+  const { login, isLoading } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState<string | null>(null);

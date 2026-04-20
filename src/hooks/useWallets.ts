@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 import { useAppStore } from '../store/useAppStore';
-import { Wallet } from '../lib/types';
+import type { Wallet } from '../lib/types';
 
 export function useWallets() {
   const wallets = useAppStore((state) => state.wallets);

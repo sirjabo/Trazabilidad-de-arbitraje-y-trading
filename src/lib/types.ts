@@ -34,6 +34,7 @@ export type Wallet = {
 export type BlockchainMov = {
   id: string;
   user_id: string;
+  wallet_id?: string | null;
   fecha: string | null;
   tipo: string | null;
   asset: string;

@@ -11,7 +11,6 @@ interface TopbarProps {
 }
 
 export function Topbar({ title, onImportCSV, onImportText, onAlertas }: TopbarProps) {
-  const operaciones = useAppStore((state) => state.operaciones);
   const alertas = useAppStore((state) => state.alertas);
   const { operacionesAbiertas } = useComputedData();
 
@@ -27,7 +26,7 @@ export function Topbar({ title, onImportCSV, onImportText, onAlertas }: TopbarPr
         <h2 className="text-xl font-semibold text-text">{title}</h2>
         {posicionesMuyAbierta.length > 0 && (
           <Badge variant="warning">
-            {posicionesMuyAbierta.length} pos. > {alertas?.dias_abierta} días
+            {posicionesMuyAbierta.length} pos. {'>'} {alertas?.dias_abierta} días
           </Badge>
         )}
       </div>

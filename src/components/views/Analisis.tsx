@@ -1,11 +1,10 @@
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, LineChart, Line } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { KpiCard } from '../ui/KpiCard';
 import { Panel } from '../ui/Panel';
 import { DataTable } from '../ui/DataTable';
 import { Topbar } from '../layout/Topbar';
-import { useAppStore } from '../../store/useAppStore';
 import { useComputedData } from '../../hooks/useComputedData';
-import { fmtARS, fmtPct, fmtFecha } from '../../lib/utils';
+import { fmtARS, fmtPct } from '../../lib/utils';
 
 interface AnalisisProps {
   onImportCSV: () => void;
@@ -15,7 +14,6 @@ interface AnalisisProps {
 
 export function Analisis({ onImportCSV, onImportText, onAlertas }: AnalisisProps) {
   const { paresOperaciones, distribucionExchanges } = useComputedData();
-  const operaciones = useAppStore((state) => state.operaciones);
 
   // KPI data
   const roiPromedio =

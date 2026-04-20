@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 import { useAppStore } from '../store/useAppStore';
-import { Alertas } from '../lib/types';
+import type { Alertas } from '../lib/types';
 
 export function useAlertas() {
   const alertas = useAppStore((state) => state.alertas);

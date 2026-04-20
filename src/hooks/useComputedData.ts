@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
-import { Operacion } from '../lib/types';
+import type { Operacion } from '../lib/types';
 import { useAppStore } from '../store/useAppStore';
 
 export function useComputedData() {
   const operaciones = useAppStore((state) => state.operaciones);
 
   const paresOperaciones = useMemo(() => {
-    const pares = [];
+    const pares: Array<{ compra: Operacion; venta: Operacion }> = [];
     const usadas = new Set<string>();
 
     operaciones.forEach((op) => {

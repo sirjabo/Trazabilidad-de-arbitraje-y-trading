@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 import { useAppStore } from '../store/useAppStore';
-import { BlockchainMov } from '../lib/types';
+import type { BlockchainMov } from '../lib/types';
 
 export function useBlockchainMovs() {
   const blockchain_movs = useAppStore((state) => state.blockchain_movs);

@@ -1,17 +1,14 @@
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import { Panel } from '../ui/Panel';
 import { DataTable } from '../ui/DataTable';
-import { Button } from '../ui/Button';
 import { Topbar } from '../layout/Topbar';
 import { useAppStore } from '../../store/useAppStore';
-import { useWallets } from '../../hooks/useWallets';
 import { fmtARS, fmtFecha } from '../../lib/utils';
 
 interface WalletsProps {
   onImportCSV: () => void;
   onImportText: () => void;
   onAlertas: () => void;
-  onNewWallet?: () => void;
 }
 
 const COLORS = ['#26a69a', '#ef5350', '#f5a623', '#2962ff', '#9c27b0', '#ff9800', '#8bc34a'];
@@ -20,7 +17,6 @@ export function Wallets({
   onImportCSV,
   onImportText,
   onAlertas,
-  onNewWallet,
 }: WalletsProps) {
   const wallets = useAppStore((state) => state.wallets);
   const operaciones = useAppStore((state) => state.operaciones);
@@ -46,12 +42,6 @@ export function Wallets({
     const capital = ops
       .filter((op) => op.lado === 'compra')
       .reduce((sum, op) => sum + (op.monto_neto || 0), 0);
-    const deposits = blockchain_movs
-      .filter((mov) => mov.wallet_id === wallet.id && mov.tipo === 'Deposit')
-      .reduce((sum, mov) => sum + (mov.amount || 0), 0);
-    const withdraws = blockchain_movs
-      .filter((mov) => mov.wallet_id === wallet.id && mov.tipo === 'Withdraw')
-      .reduce((sum, mov) => sum + (mov.amount || 0), 0);
 
     return {
       id: wallet.id,
@@ -109,7 +99,6 @@ export function Wallets({
                     />
                   ))}
                 </Pie>
-                <ResponsiveContainer />
               </PieChart>
             </ResponsiveContainer>
           </Panel>
